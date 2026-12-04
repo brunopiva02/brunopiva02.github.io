@@ -51,22 +51,22 @@
     $("#contacto").innerHTML = `
       <div class="contact-in">
         <div>
-          <h2 class="big">${t("Contame qué estás haciendo.", "Tell me what you’re making.")}</h2>
-          <p class="lede">${t("Un juego, un corto, una canción a medio terminar. Con un par de líneas alcanza para empezar.", "A game, a short film, a half-finished song. A couple of lines is enough to start.")}</p>
+          <h2 class="big">${t("Cuéntame qué estás haciendo.", "Tell me what you’re making.")}</h2>
+          <p class="lede">${t("Un juego, un corto, una canción a medio terminar. Con un par de líneas basta para empezar.", "A game, a short film, a half-finished song. A couple of lines is enough to start.")}</p>
           <p class="mail"><a href="mailto:${S.email}">${S.email}</a><button class="btn ghost" data-copy>${t("Copiar", "Copy")}</button></p>
           <div class="socials">${socials()}</div>
         </div>
         <form id="cform">
           <label>${t("Tu nombre", "Your name")}<input name="name" autocomplete="name" required></label>
-          <label>${t("Tu email", "Your email")}<input name="email" type="email" autocomplete="email" required></label>
+          <label>${t("Tu correo", "Your email")}<input name="email" type="email" autocomplete="email" required></label>
           <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label>${t("¿Qué necesitás?", "What do you need?")}<select name="what">
+          <label>${t("¿Qué necesitas?", "What do you need?")}<select name="what">
             ${[["videojuegos", "Música para un videojuego", "Music for a video game"], ["cine", "Música para cine o video", "Music for film or video"], ["guitarras", "Grabación de guitarras", "Guitar recording"], ["produccion", "Producción musical", "Music production"], ["", "Otra cosa", "Something else"]]
         .map(([p, es, en]) => `<option${p && p === page ? " selected" : ""}>${t(es, en)}</option>`).join("")}
           </select></label>
           <label>${t("Tu proyecto", "Your project")}<textarea name="msg" rows="4" required></textarea></label>
           <button class="btn" type="submit">${t("Enviar mensaje", "Send message")}</button>
-          <p class="note" role="status">${t("Te respondo al email que dejes acá.", "I’ll reply to the email you leave here.")}</p>
+          <p class="note" role="status">${t("Te respondo al correo que dejes aquí.", "I’ll reply to the email you leave here.")}</p>
         </form>
       </div>
       <footer><span>© ${new Date().getFullYear()} Bruno Piva</span><a href="#top">${t("Volver arriba", "Back to top")}</a></footer>`;
@@ -360,7 +360,7 @@
       a.href = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${f.get("msg")}\n\n${f.get("name")}\n${f.get("email")}`)}`;
       a.textContent = S.email;
       note.classList.add("bad");
-      note.replaceChildren(t("No se pudo enviar. Probá de nuevo o escribime a ", "It couldn’t be sent. Try again or write to "), a);
+      note.replaceChildren(t("No se pudo enviar. Inténtalo de nuevo o escríbeme a ", "It couldn’t be sent. Try again or write to "), a);
     }
     btn.disabled = false; btn.textContent = t("Enviar mensaje", "Send message");
   });
@@ -402,6 +402,8 @@
   addEventListener("popstate", () => { if (http && location.pathname !== shown) load(new URL(location.href), false); else goHash(location.hash); });
 
   document.documentElement.classList.add("js");
-  renderAll();
+  const onScroll = () => $("#header").classList.toggle("scrolled", scrollY > 12);
+  addEventListener("scroll", onScroll, { passive: true });
+  renderAll(); onScroll();
   if (location.hash) goHash(location.hash);
 })();

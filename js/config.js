@@ -9,6 +9,8 @@ window.SITE = {
 
   // Dirección del sitio publicado, por ejemplo "https://brunopiva.com". Después ejecutá generar.cmd.
   url: "https://brunopiva02.github.io",
+  // Código de verificación de Google Search Console (va solo en la portada).
+  google: "Eu_1xy9YoGLJqekD5KE9B12j48iO7JH8v2QKRODdsxg",
 
   // Dirección de Formspree que recibe los mensajes del formulario de contacto.
   form: "https://formspree.io/f/xaeoazen",
@@ -44,7 +46,7 @@ window.SITE = {
       es: "¡Trabajar con él fue una experiencia maravillosa! Estuvo en contacto durante todo el proceso y fue mucho más allá de lo que le pedí al principio. Su trabajo es fantástico y tiene un talento increíble. Estoy muy feliz con la música que creó para mi juego. ¡Recomiendo mucho trabajar con él!",
       author: "charlier1991", country: "Argentina", track: "cursed-harvest-mini-main-theme", work: "Música para The Cursed Harvest Mini", workEn: "Music for The Cursed Harvest Mini", pages: ["home", "videojuegos"] },
     { text: "Grande Bruno! Grazie per il tuo lavoro, era proprio quello che cercavo! Sei stato veloce ed efficace. Come si deve essere su Fiverr! A presto", lang: "it",
-      es: "¡Grande, Bruno! Gracias por tu trabajo, ¡era justo lo que buscaba! Fuiste rápido y eficaz. ¡Como hay que ser en Fiverr! Hasta pronto.",
+      es: "¡Genial, Bruno! Gracias por tu trabajo, ¡era justo lo que buscaba! Fuiste rápido y eficaz. ¡Así se trabaja en Fiverr! Hasta pronto.",
       en: "Great, Bruno! Thanks for your work, it was exactly what I was looking for! You were fast and efficient. Just how it should be on Fiverr! See you soon.",
       author: "elpidiodevinz", country: "Italia", countryEn: "Italy", work: "Grabación de guitarras", workEn: "Guitar recording", pages: ["home", "guitarras"] },
     { text: "tempi, costo, lavoro, ...tutto benissimo!!!", lang: "it", es: "Tiempos, costo, trabajo... ¡todo buenísimo!", en: "Timing, cost, work... all excellent!",
